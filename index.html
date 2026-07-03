@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barber & Co. — Premium Barber Shop</title>
+  <meta name="description" content="Nowoczesny barber shop. Strzyżenie, broda i kompleksowa pielęgnacja w męskim stylu." />
+  <meta name="theme-color" content="#121212" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="js/tailwind-config.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="font-sans text-white antialiased">
+
+  <!-- Preloader -->
+  <div id="preloader" aria-hidden="true">
+    <p class="preloader-logo">BARBER <span class="text-gold">&</span> CO.</p>
+    <div class="preloader-bar"></div>
+  </div>
+
+  <!-- Scroll progress -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+      <a href="#" class="font-serif text-2xl tracking-widest text-white">
+        BARBER <span class="text-gold">&</span> CO.
+      </a>
+
+      <ul class="hidden md:flex items-center gap-10 text-sm tracking-widest uppercase text-muted">
+        <li><a href="#cennik" class="nav-link hover:text-gold transition-colors">Cennik</a></li>
+        <li><a href="#proces" class="nav-link hover:text-gold transition-colors">Proces</a></li>
+        <li><a href="#o-nas" class="nav-link hover:text-gold transition-colors">O nas</a></li>
+        <li><a href="#opinie" class="nav-link hover:text-gold transition-colors">Opinie</a></li>
+        <li>
+          <button type="button" data-booking-open class="btn-gold text-dark font-semibold px-5 py-2.5 rounded-sm text-xs tracking-widest">
+            Rezerwuj
+          </button>
+        </li>
+      </ul>
+
+      <button id="menu-btn" class="md:hidden text-white p-2" aria-label="Otwórz menu" aria-expanded="false">
+        <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-darker border-t border-white/5 px-6 py-6">
+      <ul class="flex flex-col gap-5 text-sm tracking-widest uppercase text-muted">
+        <li><a href="#cennik" class="mobile-link block hover:text-gold transition-colors">Cennik</a></li>
+        <li><a href="#proces" class="mobile-link block hover:text-gold transition-colors">Proces</a></li>
+        <li><a href="#o-nas" class="mobile-link block hover:text-gold transition-colors">O nas</a></li>
+        <li><a href="#opinie" class="mobile-link block hover:text-gold transition-colors">Opinie</a></li>
+        <li>
+          <button type="button" data-booking-open class="mobile-link btn-gold text-dark font-semibold px-5 py-3 rounded-sm text-xs tracking-widest inline-block text-center w-full">
+            Rezerwuj wizytę
+          </button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <div class="absolute inset-0 bg-darker overflow-hidden">
+        <div class="absolute inset-0 hero-bg"></div>
+        <div class="absolute inset-0 hero-overlay"></div>
+        <div class="grain"></div>
+      </div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-6 text-center pt-28 pb-20">
+        <p class="section-label text-gold text-xs tracking-[0.4em] uppercase mb-8 fade-up">Premium Barber Shop · Warszawa</p>
+        <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-light leading-[1.1] mb-6 fade-up" style="transition-delay: 0.1s">
+          Sztuka<br />
+          <span class="gold-gradient italic">męskiego stylu</span>
+        </h1>
+        <p class="text-muted text-base sm:text-lg max-w-xl mx-auto mb-10 leading-relaxed fade-up" style="transition-delay: 0.2s">
+          Klasyczne rzemiosło spotyka nowoczesny design. Precyzyjne strzyżenia, perfekcyjna broda i atmosfera, w której każdy detal ma znaczenie.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center fade-up" style="transition-delay: 0.3s">
+          <button type="button" data-booking-open class="btn-gold text-dark font-semibold px-10 py-4 rounded-sm text-sm tracking-widest uppercase">
+            Umów wizytę
+          </button>
+          <a href="#cennik" class="btn-outline border border-white/20 hover:border-gold/60 text-white font-medium px-10 py-4 rounded-sm text-sm tracking-widest uppercase transition-all hover:text-gold">
+            Zobacz cennik
+          </a>
+        </div>
+
+        <div class="mt-24 grid grid-cols-3 gap-6 max-w-lg mx-auto fade-up" style="transition-delay: 0.4s">
+          <div class="text-center">
+            <p class="font-serif text-3xl md:text-4xl text-gold"><span data-count="8" data-suffix="+">0</span></p>
+            <p class="text-muted text-[10px] sm:text-xs tracking-widest uppercase mt-2">Lat doświadczenia</p>
+          </div>
+          <div class="text-center border-x border-white/10">
+            <p class="font-serif text-3xl md:text-4xl text-gold"><span data-count="2400" data-suffix="+">0</span></p>
+            <p class="text-muted text-[10px] sm:text-xs tracking-widest uppercase mt-2">Klientów</p>
+          </div>
+          <div class="text-center">
+            <p class="font-serif text-3xl md:text-4xl text-gold"><span data-count="4.9" data-decimals="1">0</span></p>
+            <p class="text-muted text-[10px] sm:text-xs tracking-widest uppercase mt-2">Średnia ocen</p>
+          </div>
+        </div>
+      </div>
+
+      <a href="#cennik" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted hover:text-gold transition-colors animate-bounce" aria-label="Przewiń w dół">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </a>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">Precyzja <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Tradycja <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Styl <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Jakość <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Doświadczenie <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Precyzja <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Tradycja <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Styl <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Jakość <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Doświadczenie <span class="marquee-dot"></span></span>
+      </div>
+    </div>
+
+    <!-- Pricing -->
+    <section id="cennik" class="py-24 md:py-32 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16 fade-up">
+          <p class="section-label text-gold text-xs tracking-[0.4em] uppercase mb-4">Usługi</p>
+          <h2 class="font-serif text-4xl md:text-5xl font-light">Cennik</h2>
+          <p class="text-muted mt-4 max-w-md mx-auto">Każda usługa to pełne doświadczenie — od konsultacji po finalny styling.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+          <article class="price-card fade-up border border-white/10 rounded-sm p-8 lg:p-10 bg-darker/50">
+            <div class="w-10 h-px bg-gold mb-8"></div>
+            <h3 class="font-serif text-2xl mb-2">Strzyżenie</h3>
+            <p class="text-muted text-sm leading-relaxed mb-8">Klasyczne lub nowoczesne cięcie dopasowane do Twojego stylu życia i kształtu twarzy.</p>
+            <ul class="space-y-3 text-sm text-muted mb-10">
+              <li class="flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-gold flex-shrink-0"></span>Konsultacja i analiza włosów</li>
+              <li class="flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-gold flex-shrink-0"></span>Mycie i stylizacja</li>
+              <li class="flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-gold flex-shrink-0"></span>~45 minut</li>
+            </ul>
+            <div class="flex items-end justify-between">
+              <p class="font-serif text-4xl text-gold">80 <span class="text-lg text-muted">zł</span></p>
+              <button type="button" data-booking-open data-booking-service="strzyzenie" class="text-xs tracking-widest uppercase text-gold hover:text-amber transition-colors">Rezerwuj →</button>
+            </div>
+          </article>
+
+          <article class="price-card fade-up border border-white/10 rounded-sm p-8 lg:p-10 bg-darker/50" style="transition-delay: 0.1s">
+            <div class="w-10 h-px bg-gold mb-8"></div>
+            <h3 class="font-serif text-2xl mb-2">Broda</h3>
+            <p class="text-muted text-sm leading-relaxed mb-8">Precyzyjne modelowanie, konturowanie i pielęgnacja brody z użyciem premium kosmetyków.</p>
+            <ul class="space-y-3 text-sm text-muted mb-10">
+              <li class="flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-gold flex-shrink-0"></span>Strzyżenie i konturowanie</li>
+              <li class="flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-gold flex-shrink-0"></span>Gorący ręcznik i olejki</li>
+              <li class="flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-gold flex-shrink-0"></span>~30 minut</li>
+            </ul>
+            <div class="flex items-end justify-between">
+              <p class="font-serif text-4xl text-gold">60 <span class="text-lg text-muted">zł</span></p>
+              <button type="button" data-booking-open data-booking-service="broda" class="text-xs tracking-widest uppercase text-gold hover:text-amber transition-colors">Rezerwuj →</button>
+            </div>
+          </article>
+
+          <article class="price-card price-card--featured fade-up border border-gold/30 rounded-sm p-8 lg:p-10 bg-darker relative" style="transition-delay: 0.2s">
+            <span class="absolute top-0 right-0 bg-gold text-dark text-xs font-semibold tracking-widest uppercase px-4 py-1.5">Popularne</span>
+            <div class="w-10 h-px bg-gold mb-8"></div>
+            <h3 class="font-serif text-2xl mb-2">Combo</h3>
+            <p class="text-muted text-sm leading-relaxed mb-8">Kompletna pielęgnacja — strzyżenie i broda w jednej sesji. Najlepsza wartość.</p>
+            <ul class="space-y-3 text-sm text-muted mb-10">
+              <li class="flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-gold flex-shrink-0"></span>Strzyżenie + broda</li>
+              <li class="flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-gold flex-shrink-0"></span>Pełna stylizacja</li>
+              <li class="flex items-center gap-3"><span class="w-1 h-1 rounded-full bg-gold flex-shrink-0"></span>~75 minut</li>
+            </ul>
+            <div class="flex items-end justify-between">
+              <div>
+                <p class="font-serif text-4xl text-gold">120 <span class="text-lg text-muted">zł</span></p>
+                <p class="text-xs text-muted line-through mt-1">140 zł</p>
+              </div>
+              <button type="button" data-booking-open data-booking-service="combo" class="text-xs tracking-widest uppercase text-gold hover:text-amber transition-colors">Rezerwuj →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider max-w-4xl mx-auto"></div>
+
+    <!-- Process -->
+    <section id="proces" class="py-24 md:py-32 px-6 bg-darker/40">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16 fade-up">
+          <p class="section-label text-gold text-xs tracking-[0.4em] uppercase mb-4">Jak to działa</p>
+          <h2 class="font-serif text-4xl md:text-5xl font-light">Twój rytuał w 3 krokach</h2>
+        </div>
+
+        <div class="process-track">
+          <div class="process-step-card fade-up text-center md:text-left">
+            <div class="process-step-header">
+              <div class="process-icon" aria-hidden="true">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+              </div>
+              <span class="process-number" aria-hidden="true">01</span>
+            </div>
+            <h3>Konsultacja</h3>
+            <p>Rozmawiamy o Twoim stylu, preferencjach i oczekiwaniach. Dobieramy idealne cięcie do kształtu twarzy.</p>
+          </div>
+          <div class="process-connector" aria-hidden="true"></div>
+          <div class="process-step-card fade-up text-center md:text-left" style="transition-delay: 0.1s">
+            <div class="process-step-header">
+              <div class="process-icon" aria-hidden="true">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-5.758 0 3 3 0 005.758 0z"/></svg>
+              </div>
+              <span class="process-number" aria-hidden="true">02</span>
+            </div>
+            <h3>Precyzja</h3>
+            <p>Mistrzowskie cięcie i modelowanie z użyciem profesjonalnych narzędzi i technik barberskich.</p>
+          </div>
+          <div class="process-connector" aria-hidden="true"></div>
+          <div class="process-step-card fade-up text-center md:text-left" style="transition-delay: 0.2s">
+            <div class="process-step-header">
+              <div class="process-icon" aria-hidden="true">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+              </div>
+              <span class="process-number" aria-hidden="true">03</span>
+            </div>
+            <h3>Stylizacja</h3>
+            <p>Finalny look z produktami premium. Wychodzisz gotowy na każdą okazję — od biura po wieczorne wyjście.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="o-nas" class="py-24 md:py-32 px-6 bg-darker/60">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          <div class="fade-up">
+            <p class="section-label text-gold text-xs tracking-[0.4em] uppercase mb-4">O nas</p>
+            <h2 class="font-serif text-4xl md:text-5xl font-light leading-tight mb-6">
+              Więcej niż<br /><span class="gold-gradient italic">barber shop</span>
+            </h2>
+            <p class="text-muted leading-relaxed mb-6">
+              Barber & Co. to przestrzeń stworzona z pasji do męskiej elegancji. Łączymy tradycyjne techniki barberskie z nowoczesnym podejściem do stylu — każda wizyta to rytuał, nie tylko usługa.
+            </p>
+            <p class="text-muted leading-relaxed mb-10">
+              Nasz zespół to certyfikowani mistrzowie z wieloletnim doświadczeniem. Pracujemy wyłącznie na profesjonalnych produktach i dbamy o każdy detal.
+            </p>
+            <div class="grid grid-cols-2 gap-6">
+              <div class="border-l-2 border-gold/40 pl-5">
+                <p class="font-serif text-xl text-white mb-1">Rzemiosło</p>
+                <p class="text-muted text-sm">Tradycyjne techniki barberskie</p>
+              </div>
+              <div class="border-l-2 border-gold/40 pl-5">
+                <p class="font-serif text-xl text-white mb-1">Premium</p>
+                <p class="text-muted text-sm">Najlepsze produkty i narzędzia</p>
+              </div>
+              <div class="border-l-2 border-gold/40 pl-5">
+                <p class="font-serif text-xl text-white mb-1">Atmosfera</p>
+                <p class="text-muted text-sm">Relaks i pełna uwaga</p>
+              </div>
+              <div class="border-l-2 border-gold/40 pl-5">
+                <p class="font-serif text-xl text-white mb-1">Lokalizacja</p>
+                <p class="text-muted text-sm">Centrum miasta, łatwy dojazd</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="fade-up grid grid-cols-2 gap-4" style="transition-delay: 0.15s">
+            <div class="gallery-item col-span-2 aspect-[16/9] rounded-sm">
+              <img src="https://images.unsplash.com/photo-1675599193884-38c7a5ceecbc?w=800&q=80&auto=format&fit=crop" alt="Wnętrze barber shopu" class="w-full h-full object-cover opacity-80" loading="lazy" />
+            </div>
+            <div class="gallery-item aspect-square rounded-sm">
+              <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=400&q=80&auto=format&fit=crop" alt="Narzędzia barberskie" class="w-full h-full object-cover opacity-80" loading="lazy" />
+            </div>
+            <div class="gallery-item aspect-square rounded-sm">
+              <img src="https://images.unsplash.com/photo-1743779035881-9205ef92f1ce?w=400&q=80&auto=format&fit=crop" alt="Strzyżenie brody" class="w-full h-full object-cover opacity-80" loading="lazy" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Team -->
+        <div class="mt-28 pt-16 border-t border-white/5">
+          <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 fade-up">
+            <div>
+              <p class="section-label text-gold text-xs tracking-[0.4em] uppercase mb-4">Zespół</p>
+              <h3 class="font-serif text-3xl md:text-4xl font-light">Nasi mistrzowie</h3>
+            </div>
+            <p class="text-muted text-sm max-w-sm md:text-right leading-relaxed">
+              Każdy barber to specjalista w swojej dziedzinie. Wybierz mistrza lub zaufaj naszej rekomendacji.
+            </p>
+          </div>
+
+          <div class="team-showcase">
+            <article class="team-member fade-up">
+              <div class="team-member-visual">
+                <span class="team-member-index" aria-hidden="true">01</span>
+                <div class="team-member-photo">
+                  <img src="https://images.unsplash.com/photo-1532710093739-9470acff878f?w=600&h=760&fit=crop&crop=faces" alt="Marek Nowak — Master Barber" loading="lazy" />
+                  <span class="team-member-years">8+ lat</span>
+                </div>
+              </div>
+              <div class="team-member-content">
+                <p class="team-member-role">Master Barber · Założyciel</p>
+                <h4 class="team-member-name">Marek <span>Nowak</span></h4>
+                <div class="team-member-tags">
+                  <span class="team-card-tag">Fade</span>
+                  <span class="team-card-tag">Klasyczne cięcia</span>
+                  <span class="team-card-tag">Styling</span>
+                </div>
+                <p class="team-member-bio">Założyciel salonu. Łączy tradycyjne techniki z nowoczesnymi trendami — od klasycznego gentlemana po sharp fade.</p>
+                <div class="team-member-actions">
+                  <div class="team-card-social">
+                    <a href="#" aria-label="Instagram Marka"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 5.838a3.16 3.16 0 100 6.324 3.16 3.16 0 000-6.324zm6.406-2.845a1.44 1.44 0 11-2.881 0 1.44 1.44 0 012.881 0z"/></svg></a>
+                    <a href="#" aria-label="Facebook Marka"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.026 10.125 23.88v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.026 24 18.062 24 12.073z"/></svg></a>
+                  </div>
+                  <button type="button" data-booking-open data-booking-service="combo" class="team-member-btn">Umów wizytę<span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+            </article>
+
+            <article class="team-member fade-up">
+              <div class="team-member-visual">
+                <span class="team-member-index" aria-hidden="true">02</span>
+                <div class="team-member-photo">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=760&fit=crop&crop=faces" alt="Kamil Wiśniewski — Barber" loading="lazy" />
+                  <span class="team-member-years">5+ lat</span>
+                </div>
+              </div>
+              <div class="team-member-content">
+                <p class="team-member-role">Barber · Broda &amp; detale</p>
+                <h4 class="team-member-name">Kamil <span>Wiśniewski</span></h4>
+                <div class="team-member-tags">
+                  <span class="team-card-tag">Broda</span>
+                  <span class="team-card-tag">Konturowanie</span>
+                  <span class="team-card-tag">Pielęgnacja</span>
+                </div>
+                <p class="team-member-bio">Ekspert od brody i detali. Znany z precyzji i cierpliwości — każda linia brody jest dopracowana co do milimetra.</p>
+                <div class="team-member-actions">
+                  <div class="team-card-social">
+                    <a href="#" aria-label="Instagram Kamila"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 5.838a3.16 3.16 0 100 6.324 3.16 3.16 0 000-6.324zm6.406-2.845a1.44 1.44 0 11-2.881 0 1.44 1.44 0 012.881 0z"/></svg></a>
+                    <a href="#" aria-label="Facebook Kamila"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.026 10.125 23.88v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.026 24 18.062 24 12.073z"/></svg></a>
+                  </div>
+                  <button type="button" data-booking-open data-booking-service="broda" class="team-member-btn">Umów wizytę<span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+            </article>
+
+            <article class="team-member fade-up">
+              <div class="team-member-visual">
+                <span class="team-member-index" aria-hidden="true">03</span>
+                <div class="team-member-photo">
+                  <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&h=760&fit=crop&crop=faces" alt="Piotr Kowalski — Junior Barber" loading="lazy" />
+                  <span class="team-member-years">2+ lata</span>
+                </div>
+              </div>
+              <div class="team-member-content">
+                <p class="team-member-role">Junior Barber · Nowoczesny styling</p>
+                <h4 class="team-member-name">Piotr <span>Kowalski</span></h4>
+                <div class="team-member-tags">
+                  <span class="team-card-tag">Nowoczesne</span>
+                  <span class="team-card-tag">Textur</span>
+                  <span class="team-card-tag">Młode trendy</span>
+                </div>
+                <p class="team-member-bio">Świeże spojrzenie na męski styling. Specjalizuje się w nowoczesnych cięciach i kreatywnych stylizacjach na co dzień.</p>
+                <div class="team-member-actions">
+                  <div class="team-card-social">
+                    <a href="#" aria-label="Instagram Piotra"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 5.838a3.16 3.16 0 100 6.324 3.16 3.16 0 000-6.324zm6.406-2.845a1.44 1.44 0 11-2.881 0 1.44 1.44 0 012.881 0z"/></svg></a>
+                    <a href="#" aria-label="Facebook Piotra"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.026 10.125 23.88v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.026 24 18.062 24 12.073z"/></svg></a>
+                  </div>
+                  <button type="button" data-booking-open data-booking-service="strzyzenie" class="team-member-btn">Umów wizytę<span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Gallery -->
+          <div id="galeria" class="works-gallery mt-28 pt-16 border-t border-white/5">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 fade-up">
+              <div>
+                <p class="section-label text-gold text-xs tracking-[0.4em] uppercase mb-4">Galeria</p>
+                <h3 class="font-serif text-3xl md:text-4xl font-light">Nasze <span class="gold-gradient italic">realizacje</span></h3>
+              </div>
+              <p class="text-muted text-sm max-w-sm md:text-right leading-relaxed">
+                Każde cięcie to efekt precyzji i doświadczenia. Zobacz, co wychodzi z naszych foteli.
+              </p>
+            </div>
+
+            <div class="works-grid fade-up" style="transition-delay: 0.1s">
+              <figure class="works-item works-item--tall">
+                <img src="https://images.unsplash.com/photo-1568339434343-2a640a1a9946?w=700&h=900&fit=crop" alt="Męski skin fade — widok z góry po strzyżeniu" loading="lazy" />
+                <figcaption class="works-caption">
+                  <span class="works-label">Skin fade</span>
+                </figcaption>
+              </figure>
+              <figure class="works-item">
+                <img src="https://images.unsplash.com/photo-1599834562135-b6fc90e642ca?w=600&h=500&fit=crop" alt="Sharp fade — profil po strzyżeniu" loading="lazy" />
+                <figcaption class="works-caption">
+                  <span class="works-label">Sharp fade</span>
+                </figcaption>
+              </figure>
+              <figure class="works-item">
+                <img src="https://images.unsplash.com/photo-1578390432942-d323db577792?w=600&h=500&fit=crop" alt="Textured crop — fryzura po strzyżeniu" loading="lazy" />
+                <figcaption class="works-caption">
+                  <span class="works-label">Textured crop</span>
+                </figcaption>
+              </figure>
+              <figure class="works-item works-item--wide">
+                <img src="https://images.unsplash.com/photo-1630827020718-3433092696e7?w=900&h=500&fit=crop" alt="Wypielęgnowana broda — efekt po konturowaniu" loading="lazy" />
+                <figcaption class="works-caption">
+                  <span class="works-label">Broda &amp; kontur</span>
+                </figcaption>
+              </figure>
+              <figure class="works-item">
+                <img src="https://images.unsplash.com/photo-1743779035881-9205ef92f1ce?w=600&h=500&fit=crop" alt="Precyzyjne konturowanie brody" loading="lazy" />
+                <figcaption class="works-caption">
+                  <span class="works-label">Kontur brody</span>
+                </figcaption>
+              </figure>
+              <figure class="works-item works-item--wide">
+                <img src="https://images.unsplash.com/photo-1630821816375-248e9e483742?w=900&h=500&fit=crop" alt="Combo — fade i stylizacja brody" loading="lazy" />
+                <figcaption class="works-caption">
+                  <span class="works-label">Combo</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="opinie" class="py-24 md:py-32 px-6">
+      <div class="max-w-5xl mx-auto text-center">
+        <div class="fade-up mb-16">
+          <p class="section-label text-gold text-xs tracking-[0.4em] uppercase mb-4">Opinie</p>
+          <h2 class="font-serif text-4xl md:text-5xl font-light">Co mówią klienci</h2>
+        </div>
+
+        <div id="reviews-carousel" class="fade-up relative overflow-hidden">
+          <div id="reviews-track" class="flex">
+            <div class="review-slide w-full flex-shrink-0 px-2 md:px-4">
+              <blockquote class="review-card is-entering border border-white/10 p-8 md:p-12 lg:p-14 bg-darker/50 text-left">
+                <div class="review-card-inner">
+                  <div class="review-avatar mx-auto md:mx-0">
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=140&h=140&fit=crop&crop=faces" alt="" width="112" height="112" loading="lazy" />
+                  </div>
+                  <div class="flex-1">
+                    <div class="review-stars justify-center md:justify-start" aria-label="5 na 5 gwiazdek">
+                      <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                      <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                      <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                      <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                      <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="review-text text-center md:text-left mb-6">
+                      Najlepszy barber w mieście. Combo to absolutny must-have — wychodzę zawsze jak nowy człowiek. Atmosfera i profesjonalizm na najwyższym poziomie.
+                    </p>
+                    <footer class="text-center md:text-left">
+                      <p class="text-white font-medium tracking-wide">Michał K.</p>
+                      <p class="text-muted text-sm mt-1">Stały klient od 3 lat</p>
+                    </footer>
+                  </div>
+                </div>
+              </blockquote>
+            </div>
+
+            <div class="review-slide w-full flex-shrink-0 px-2 md:px-4">
+              <blockquote class="review-card border border-white/10 p-8 md:p-12 lg:p-14 bg-darker/50 text-left">
+                <div class="review-card-inner">
+                  <div class="review-avatar mx-auto md:mx-0">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=140&h=140&fit=crop&crop=faces" alt="" width="112" height="112" loading="lazy" />
+                  </div>
+                  <div class="flex-1">
+                    <div class="review-stars justify-center md:justify-start" aria-label="5 na 5 gwiazdek">
+                      <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                      <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                      <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                      <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                      <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="review-text text-center md:text-left mb-6">
+                      Wreszcie znalazłem barbera, który naprawdę słucha. Broda wygląda idealnie za każdym razem. Gorąco polecam każdemu, kto ceni jakość.
+                    </p>
+                    <footer class="text-center md:text-left">
+                      <p class="text-white font-medium tracking-wide">Tomasz W.</p>
+                      <p class="text-muted text-sm mt-1">Google Reviews</p>
+                    </footer>
+                  </div>
+                </div>
+              </blockquote>
+            </div>
+
+            <div class="review-slide w-full flex-shrink-0 px-2 md:px-4">
+              <blockquote class="review-card border border-white/10 p-8 md:p-12 lg:p-14 bg-darker/50 text-left">
+                <div class="review-card-inner">
+                  <div class="review-avatar mx-auto md:mx-0">
+                    <img src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=140&h=140&fit=crop&crop=faces" alt="" width="112" height="112" loading="lazy" />
+                  </div>
+                  <div class="flex-1">
+                    <div class="review-stars justify-center md:justify-start" aria-label="5 na 5 gwiazdek">
+                      <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                      <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                      <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                      <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                      <svg fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="review-text text-center md:text-left mb-6">
+                      Świetne wnętrze, profesjonalna obsługa i zero pośpiechu. Czujesz się tu jak VIP. Strzyżenie trzyma formę przez tygodnie.
+                    </p>
+                    <footer class="text-center md:text-left">
+                      <p class="text-white font-medium tracking-wide">Piotr S.</p>
+                      <p class="text-muted text-sm mt-1">Polecenie od znajomego</p>
+                    </footer>
+                  </div>
+                </div>
+              </blockquote>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-6 mt-12">
+            <button id="prev-review" class="text-muted hover:text-gold transition-colors p-2" aria-label="Poprzednia opinia">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7"/>
+              </svg>
+            </button>
+            <div id="review-dots" class="flex gap-2">
+              <button class="review-dot active w-2 h-2 rounded-full bg-white/20 transition-all" data-index="0" aria-label="Opinia 1"></button>
+              <button class="review-dot w-2 h-2 rounded-full bg-white/20 transition-all" data-index="1" aria-label="Opinia 2"></button>
+              <button class="review-dot w-2 h-2 rounded-full bg-white/20 transition-all" data-index="2" aria-label="Opinia 3"></button>
+            </div>
+            <button id="next-review" class="text-muted hover:text-gold transition-colors p-2" aria-label="Następna opinia">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA / Booking -->
+    <section id="rezerwacja" class="relative py-24 md:py-32 px-6 bg-darker/60 overflow-hidden">
+      <div class="cta-glow top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" aria-hidden="true"></div>
+      <div class="max-w-3xl mx-auto text-center fade-up relative z-10">
+        <p class="section-label text-gold text-xs tracking-[0.4em] uppercase mb-4">Rezerwacja</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-light mb-6">Gotowy na zmianę?</h2>
+        <p class="text-muted leading-relaxed mb-6 max-w-lg mx-auto">
+          Zarezerwuj wizytę online w kilka kliknięć — wybierz usługę, termin i gotowe. Bez rejestracji, bez czekania na telefon.
+        </p>
+        <p class="mb-10">
+          <span class="booking-demo-badge">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Demo — rezerwacja bez backendu
+          </span>
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+          <button type="button" data-booking-open class="btn-gold text-dark font-semibold px-10 py-4 rounded-sm text-sm tracking-widest uppercase">
+            Rezerwuj online
+          </button>
+          <a href="tel:+48123456789" class="btn-outline border border-white/20 hover:border-gold/60 text-white font-medium px-10 py-4 rounded-sm text-sm tracking-widest uppercase transition-all hover:text-gold">
+            Zadzwoń: 123 456 789
+          </a>
+        </div>
+        <p class="text-muted text-sm">
+          ul. Przykładowa 12, 00-001 Warszawa &nbsp;·&nbsp; Pon–Sob 9:00–20:00
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 py-10 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <p class="font-serif text-lg tracking-widest">
+        BARBER <span class="text-gold">&</span> CO.
+      </p>
+      <p class="text-muted text-sm">© 2026 Barber & Co. Wszelkie prawa zastrzeżone.</p>
+      <div class="flex gap-6">
+        <a href="#" class="text-muted hover:text-gold transition-colors" aria-label="Instagram">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="#" class="text-muted hover:text-gold transition-colors" aria-label="Facebook">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking modal -->
+  <div id="booking-modal" class="booking-modal" role="dialog" aria-modal="true" aria-labelledby="booking-title" aria-hidden="true">
+    <div class="booking-backdrop"></div>
+    <div class="booking-dialog">
+      <button type="button" class="booking-close" aria-label="Zamknij">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="booking-header">
+        <span class="booking-demo-badge">Demo rezerwacji</span>
+        <h2 id="booking-title" class="font-serif text-2xl font-light mt-3">Wybierz usługę</h2>
+        <div class="booking-steps" aria-hidden="true">
+          <div class="booking-step-indicator is-active"></div>
+          <div class="booking-step-indicator"></div>
+          <div class="booking-step-indicator"></div>
+          <div class="booking-step-indicator"></div>
+        </div>
+      </div>
+
+      <div class="booking-body">
+        <p id="booking-step-error" class="booking-step-error mb-4" role="alert"></p>
+
+        <!-- Step 1: Service -->
+        <div class="booking-panel is-active" data-step="1">
+          <div id="booking-services"></div>
+          <p class="text-muted text-xs tracking-widest uppercase mt-6 mb-3">Barber (opcjonalnie)</p>
+          <div id="booking-barbers"></div>
+        </div>
+
+        <!-- Step 2: Date & Time -->
+        <div class="booking-panel" data-step="2">
+          <p class="text-muted text-xs tracking-widest uppercase mb-3">Wybierz datę</p>
+          <div id="booking-dates" class="booking-dates mb-6"></div>
+          <p class="text-muted text-xs tracking-widest uppercase mb-3">Wybierz godzinę</p>
+          <div id="booking-times" class="booking-times"></div>
+        </div>
+
+        <!-- Step 3: Contact -->
+        <div class="booking-panel" data-step="3">
+          <div class="booking-field">
+            <label for="booking-name">Imię i nazwisko</label>
+            <input type="text" id="booking-name" name="name" placeholder="Jan Kowalski" autocomplete="name" />
+            <p id="booking-name-error" class="booking-field-error"></p>
+          </div>
+          <div class="booking-field">
+            <label for="booking-phone">Telefon</label>
+            <input type="tel" id="booking-phone" name="phone" placeholder="123 456 789" autocomplete="tel" />
+            <p id="booking-phone-error" class="booking-field-error"></p>
+          </div>
+          <div class="booking-field">
+            <label for="booking-email">E-mail</label>
+            <input type="email" id="booking-email" name="email" placeholder="jan@email.com" autocomplete="email" />
+            <p id="booking-email-error" class="booking-field-error"></p>
+          </div>
+          <div class="booking-field">
+            <label for="booking-note">Uwagi (opcjonalnie)</label>
+            <textarea id="booking-note" name="note" rows="3" placeholder="Np. preferowany styl cięcia..."></textarea>
+          </div>
+        </div>
+
+        <!-- Step 4: Summary -->
+        <div class="booking-panel" data-step="4">
+          <p class="text-muted text-sm mb-4">Sprawdź szczegóły rezerwacji przed potwierdzeniem.</p>
+          <div id="booking-summary"></div>
+        </div>
+
+        <!-- Loading -->
+        <div class="booking-panel" id="booking-panel-loading" data-step="loading">
+          <div class="booking-loading">
+            <div class="booking-spinner" aria-hidden="true"></div>
+            <p class="text-muted text-sm">Rezerwujemy Twój termin...</p>
+          </div>
+        </div>
+
+        <!-- Success -->
+        <div class="booking-panel" id="booking-panel-success" data-step="success">
+          <div class="text-center py-4">
+            <div class="booking-success-icon" aria-hidden="true">
+              <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl mb-2">Wizyta zarezerwowana!</h3>
+            <p class="text-muted text-sm mb-6">Potwierdzenie zostało wysłane na Twój e-mail.</p>
+            <p class="text-muted text-xs tracking-widest uppercase mb-2">Numer rezerwacji</p>
+            <p id="booking-confirmation-code" class="booking-confirmation-code mb-4">BC-0000</p>
+            <p id="booking-success-details" class="text-sm text-white/80"></p>
+            <p class="text-muted text-xs mt-6">To jest demo — żadne dane nie są wysyłane na serwer.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="booking-footer" class="booking-footer flex items-center justify-between gap-4">
+        <button type="button" id="booking-back" class="text-muted hover:text-gold text-sm tracking-widest uppercase transition-colors invisible">
+          ← Wstecz
+        </button>
+        <button type="button" id="booking-next" class="btn-gold text-dark font-semibold px-8 py-3 rounded-sm text-xs tracking-widest uppercase ml-auto">
+          Dalej →
+        </button>
+        <button type="button" id="booking-submit" class="btn-gold text-dark font-semibold px-8 py-3 rounded-sm text-xs tracking-widest uppercase ml-auto hidden">
+          Potwierdź rezerwację
+        </button>
+        <button type="button" id="booking-done" class="btn-gold text-dark font-semibold px-8 py-3 rounded-sm text-xs tracking-widest uppercase ml-auto hidden w-full">
+          Zamknij
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/images.js"></script>
+  <script src="js/booking.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
