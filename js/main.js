@@ -1,4 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
+  document.documentElement.scrollLeft = 0;
+  document.body.scrollLeft = 0;
+
   initPreloader();
   initMobileMenu();
   initNavbar();
@@ -17,6 +20,9 @@ function initPreloader() {
   window.addEventListener('load', () => {
     setTimeout(() => {
       preloader.classList.add('hidden');
+      if (window.scrollX !== 0) {
+        window.scrollTo(0, window.scrollY);
+      }
       document.querySelectorAll('#hero .fade-up').forEach((el, i) => {
         setTimeout(() => el.classList.add('visible'), i * 120);
       });

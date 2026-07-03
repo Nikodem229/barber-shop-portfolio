@@ -9,11 +9,20 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: var(--dark);
+  scrollbar-gutter: stable;
 }
 
 body {
   background-color: var(--dark);
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+main {
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 ::selection {
@@ -349,6 +358,10 @@ body {
 /* ── Marquee ──────────────────────────────────────────── */
 .marquee-wrap {
   overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+  contain: paint;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   background: var(--darker);
@@ -357,6 +370,7 @@ body {
 .marquee-track {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: marquee 30s linear infinite;
 }
 
@@ -921,7 +935,7 @@ body {
 
 /* ── Reviews ──────────────────────────────────────────── */
 #reviews-carousel {
-  overflow: visible;
+  overflow: hidden;
 }
 
 #reviews-track {
