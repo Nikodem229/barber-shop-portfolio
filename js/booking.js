@@ -66,12 +66,8 @@ function bindTriggers() {
     trigger.addEventListener('click', (e) => {
       e.preventDefault();
       const mobileMenu = document.getElementById('mobile-menu');
-      if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
-        mobileMenu.classList.add('hidden');
-        document.getElementById('icon-open')?.classList.remove('hidden');
-        document.getElementById('icon-close')?.classList.add('hidden');
-        document.getElementById('menu-btn')?.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
+      if (mobileMenu?.classList.contains('is-open')) {
+        window.closeMobileMenu?.();
       }
       const service = trigger.dataset.bookingService;
       openBooking(service || null);
